@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualiseur de transformations matricielles 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Visualiseur de transformations matricielles en 2D</h1>
+    <p>Dessine un polygone, applique des matrices et observe leur composition.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>1. Polygone</h2>
+      <p class="hint">Entre un sommet par ligne, sous la forme <code>x, y</code>. Trois points minimum.</p>
+      <textarea id="pointsInput" rows="6">-2, -1
+2, -1
+1, 2</textarea>
+      <div class="actions">
+        <button id="drawBtn">Afficher le polygone</button>
+        <button class="secondary" id="resetBtn">Réinitialiser</button>
+      </div>
+
+      <h2>2. Transformation</h2>
+      <label for="transformType">Type de transformation</label>
+      <select id="transformType">
+        <option value="scaleX">Échelle horizontale</option>
+        <option value="scaleY">Échelle verticale</option>
+        <option value="translate">Translation</option>
+        <option value="reflectX">Symétrie par rapport à X</option>
+        <option value="reflectY">Symétrie par rapport à Y</option>
+        <option value="rotate90">Rotation 90° antihoraire</option>
+        <option value="rotate180">Rotation 180° antihoraire</option>
+        <option value="rotate270">Rotation 270° antihoraire</option>
+        <option value="homothety">Homothétie centrée à l'origine</option>
+      </select>
+      <div id="parameters" class="parameters"></div>
+      <button id="applyBtn">Appliquer la transformation</button>
+
+      <h2>3. Démonstrations demandées</h2>
+      <div class="demo-list">
+        <button class="secondary" id="triangleDemo">Triangle + 3 transformations</button>
+        <button class="secondary" id="quadDemo">Quadrilatère + composition</button>
+        <button class="secondary" id="translationRotationDemo">Translation puis rotation</button>
+      </div>
+    </section>
+
+    <section class="panel visual">
+      <div class="visual-heading">
+        <h2>Visualisation</h2>
+        <div class="legend">
+          <span><i class="original"></i> Original</span>
+          <span><i class="transformed"></i> Transformé</span>
+        </div>
+      </div>
+      <canvas id="plane" width="900" height="650" aria-label="Repère cartésien et polygones"></canvas>
+      <p id="status" class="status" aria-live="polite">Prêt. Le triangle d'exemple est chargé.</p>
+    </section>
+
+    <section class="panel history-panel">
+      <h2>Historique et matrice composée</h2>
+      <ol id="history"><li>Aucune transformation appliquée.</li></ol>
+      <h3>Matrice totale</h3>
+      <pre id="totalMatrix">[ 1  0  0 ]\n[ 0  1  0 ]\n[ 0  0  1 ]</pre>
+      <p class="hint">La composition respecte l'ordre : si T₁ est appliquée avant T₂, alors T = T₂ × T₁.</p>
+      <button class="secondary" id="clearHistoryBtn">Effacer l'historique (garder la forme)</button>
+    </section>
+  </main>
+  <footer>Projet de calcul matriciel — transformations dans le plan 2D</footer>
+  <script src="script.js"></script>
+</body>
+</html>
