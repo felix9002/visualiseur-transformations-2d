@@ -1,11 +1,10 @@
 # Visualiseur de transformations matricielles en 2D
 
 ## Lancer l'application
-1. Décompresser le dossier.
-2. Ouvrir `index.html` dans un navigateur récent (Chrome, Firefox, Edge).
-3. Saisir les sommets du polygone dans la zone prévue, un point par ligne au format `x, y`.
-4. Cliquer sur **Afficher le polygone**.
-5. Choisir une transformation, compléter ses paramètres éventuels, puis cliquer sur **Appliquer la transformation**.
+1. Ouvrir `index.html` dans un navigateur récent (Chrome, Firefox, Edge).
+2. Saisir les sommets du polygone dans la zone prévue, un point par ligne au format `x, y`.
+3. Cliquer sur **Afficher le polygone**.
+4. Choisir une transformation, compléter ses paramètres éventuels, puis cliquer sur **Appliquer la transformation**.
 
 Aucun serveur ni aucune bibliothèque externe ne sont nécessaires.
 
